@@ -1,0 +1,7 @@
+{
+  "name": "RoadSoS",
+  "description": "High-stakes emergency response and incident reporting platform providing instant connection to ambulance, police, and roadside rescue.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

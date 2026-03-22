@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-primary: #af101a;
+  --color-primary-container: #d32f2f;
+  --color-primary-fixed: #ffdad6;
+  --color-secondary: #4c56af;
+  --color-secondary-fixed: #e0e0ff;
+  --color-tertiary: #705300;
+  --color-tertiary-fixed: #ffdf9e;
+  --color-tertiary-container: #8e6a00;
+  --color-on-tertiary-container: #fff3e1;
+  --color-surface: #f9f9f9;
+  --color-surface-container: #eeeeee;
+  --color-surface-container-low: #f3f3f3;
+  --color-surface-container-lowest: #ffffff;
+  --color-on-surface: #1a1c1c;
+  --color-on-surface-variant: #5b403d;
+  --color-outline-variant: #e4beba;
+  --color-on-background: #1a1c1c;
+  --color-on-secondary-fixed: #000767;
+  --color-on-secondary-fixed-variant: #343d96;
+
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1.5rem;
+}
+
+@layer base {
+  body {
+    @apply bg-surface-container-low text-on-surface font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .sos-pulse {
+    box-shadow: 0 0 0 0 rgba(175, 16, 26, 0.7);
+    animation: pulse 2s infinite;
+  }
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(175, 16, 26, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(175, 16, 26, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(175, 16, 26, 0); }
+}
+
+.user-location-pulse {
+  animation: user-pulse 3s infinite;
+}
+
+@keyframes user-pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(2.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
